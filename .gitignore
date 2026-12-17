@@ -1,0 +1,10 @@
+# Runtime SQLite observability database & WAL files
+shared/*.sqlite
+shared/*.sqlite-wal
+shared/*.sqlite-shm
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
