@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Proyek Rancangan Kontrak REST API dan API Gateway untuk 3 Service</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 17mm 18mm 17mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.52;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 252mm;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 28px 32px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #f8fafc 100%);
+    }
+
+    .cover-top {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 18px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 19pt;
+      color: #0f172a;
+      margin: 6px 0 10px 0;
+      line-height: 1.28;
+    }
+
+    .cover .subtitle {
+      font-size: 11.5pt;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .cover-diagram {
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .meta-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+
+    .meta-table td {
+      border: none;
+      padding: 5px 6px;
+      vertical-align: top;
+      font-size: 10.5pt;
+    }
+
+    .meta-label {
+      width: 175px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cover-footer {
+      text-align: center;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 14px;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 13pt;
+      color: #0f172a;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+      margin: 18px 0 8px 0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      color: #1e3a8a;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul,
+    ol {
+      margin: 4px 0 10px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+
+    table.data th,
+    table.data td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    table.data tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.3pt;
+      padding: 10px 12px;
+      border-radius: 6px;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      margin: 6px 0 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0 12px 0;
+      font-size: 9.6pt;
+      page-break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 8pt;
+      font-weight: 700;
+    }
+
+    .pass {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .code-2xx {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .code-4xx {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .code-401 {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .figure {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      background: #f8fafc;
+      margin: 10px 0 14px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .caption {
+      font-size: 8.8pt;
+      color: #475569;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .section-break {
+      page-break-before: always;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 6px 0 10px 0;
+    }
+
+    .mini-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      font-size: 9.3pt;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 4px 0;
+      font-size: 9.8pt;
+      color: #0f172a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HALAMAN COVER ==================== -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="course-tag">Laporan Proyek Mata Kuliah &bull; MKU321419</div>
+      <h1>PROYEK RANCANGAN KONTRAK REST API DAN API GATEWAY UNTUK 3 SERVICE</h1>
+      <div class="subtitle">Studi Kasus: Sistem E-Commerce Toko Aksesoris Komputer
+        (<code>toko-aksesoris-microservice</code>)</div>
+    </div>
+
+    <div class="cover-diagram">
+      <svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-height: 215px;">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#334155" />
+          </marker>
+        </defs>
+        <!-- Client -->
+        <rect x="20" y="75" width="115" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+        <text x="77" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Klien / Tester</text>
+        <text x="77" y="119" text-anchor="middle" font-size="9" fill="#475569">cURL / Postman</text>
+
+        <!-- API Gateway -->
+        <rect x="180" y="55" width="155" height="102" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.6" />
+        <text x="257" y="80" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#38bdf8">API GATEWAY</text>
+        <text x="257" y="96" text-anchor="middle" font-size="9.5" fill="#e2e8f0">http://localhost:8000</text>
+        <text x="257" y="114" text-anchor="middle" font-size="8.5" fill="#94a3b8">&bull; Routing 3 Service</text>
+        <text x="257" y="127" text-anchor="middle" font-size="8.5" fill="#94a3b8">&bull; Header Auth &amp; Trace
+          ID</text>
+        <text x="257" y="140" text-anchor="middle" font-size="8.5" fill="#94a3b8">&bull; /dashboard &amp;
+          /metrics</text>
+
+        <!-- Service Katalog -->
+        <rect x="405" y="14" width="160" height="54" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+        <text x="485" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Service Katalog
+          (:8001)</text>
+        <text x="485" y="50" text-anchor="middle" font-size="8.5" fill="#334155">Publik &bull; 5 Endpoint /produk</text>
+
+        <!-- Service Pesanan -->
+        <rect x="405" y="82" width="160" height="54" rx="7" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
+        <text x="485" y="102" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#854d0e">Service Pesanan
+          (:8002)</text>
+        <text x="485" y="118" text-anchor="middle" font-size="8.5" fill="#334155">Wajib JWT &bull; /pesanan</text>
+
+        <!-- Service Pembayaran -->
+        <rect x="405" y="150" width="160" height="54" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="485" y="170" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Service Pembayaran
+          (:8003)</text>
+        <text x="485" y="186" text-anchor="middle" font-size="8.5" fill="#334155">Wajib JWT &bull; /pembayaran</text>
+
+        <!-- Databases -->
+        <rect x="602" y="21" width="98" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="651" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">db_katalog</text>
+
+        <rect x="602" y="89" width="98" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="651" y="113" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">db_pesanan</text>
+
+        <rect x="602" y="157" width="98" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="651" y="181" text-anchor="middle" font-size="9.5" font-weight="bold"
+          fill="#0f172a">db_pembayaran</text>
+
+        <!-- Arrows -->
+        <line x1="135" y1="106" x2="174" y2="106" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)" />
+        <line x1="335" y1="80" x2="399" y2="45" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)" />
+        <line x1="335" y1="109" x2="399" y2="109" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)" />
+        <line x1="335" y1="138" x2="399" y2="174" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)" />
+
+        <line x1="565" y1="41" x2="596" y2="41" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)" />
+        <line x1="565" y1="109" x2="596" y2="109" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)" />
+        <line x1="565" y1="177" x2="596" y2="177" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)" />
+
+        <!-- Inter-service dashed arrows -->
+        <path d="M 440 82 L 440 73" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="3,2"
+          marker-end="url(#arrow)" />
+        <path d="M 440 150 L 440 141" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"
+          marker-end="url(#arrow)" />
+      </svg>
+    </div>
+
+    <div class="meta-box">
+      <table class="meta-table">
+        <tr>
+          <td class="meta-label">Mata Kuliah</td>
+          <td>: Arsitektur Microservice (MKU321419)</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Dosen Pengampu</td>
+          <td>: <strong>AHMAD HALIMI, M.Kom.</strong></td>
+        </tr>
+        <tr>
+          <td class="meta-label">Anggota Kelompok</td>
+          <td>: 1. <strong>Muhammad Subhan</strong> (NIM: 2421400013)<br>
+            &nbsp; 2. <strong>Zea Mays</strong> (NIM: 2421400027)</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Stack Teknologi</td>
+          <td>: PHP Built-in Server, MySQL (XAMPP), OpenAPI 3.0.3, JWT (HS256), SQLite Observability</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Repositori GitHub</td>
+          <td>: <code>https://github.com/subhanstudent-crypto/toko-aksesoris-microservice</code></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      FAKULTAS TEKNIK &bull; PROGRAM STUDI TEKNIK INFORMATIKA<br>
+      UNIVERSITAS NURUL JADID (UNUJA) &bull; 2026
+    </div>
+  </section>
+
+  <!-- ==================== BUTIR SOAL 1 ==================== -->
+  <h2>1. Dekomposisi Domain dan Batas Entitas Tidak Tumpang Tindih</h2>
+  <p>
+    Sistem e-commerce <strong>Toko Aksesoris Komputer</strong> dirancang menggunakan arsitektur microservice yang
+    memecah domain bisnis menjadi <strong>3 service terpisah</strong> (<em>Katalog Produk</em>, <em>Pesanan</em>, dan
+    <em>Pembayaran</em>) dengan pola <strong>Database-per-Service</strong>. Pembagian ini dilakukan berdasarkan empat
+    alasan utama:
+  </p>
+  <ul>
+    <li><strong>Single Responsibility Principle (SRP):</strong> Setiap service memiliki satu tanggung jawab bisnis yang
+      fokus sehingga mudah dipahami, diuji, dan dipelihara secara mandiri.</li>
+    <li><strong>Loose Coupling &amp; Isolasi Data:</strong> Masing-masing service memiliki database MySQL sendiri
+      (<code>db_katalog</code>, <code>db_pesanan</code>, <code>db_pembayaran</code>) tanpa berbagi tabel atau memakai
+      <em>foreign key</em> lintas database.
+    </li>
+    <li><strong>Kebijakan Keamanan Berbeda:</strong> Data katalog bersifat publik (dapat diakses tanpa login), sedangkan
+      transaksi pesanan dan pembayaran bersifat sensitif sehingga wajib dilindungi token JWT.</li>
+    <li><strong>Skalabilitas &amp; Ketahanan Independen:</strong> Beban baca pada katalog produk tidak mengganggu proses
+      transaksi pada service pesanan maupun pembayaran.</li>
+  </ul>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Service (Port)</th>
+        <th style="width: 14%;">Database</th>
+        <th style="width: 31%;">Entitas &amp; Atribut Unik</th>
+        <th style="width: 26%;">Tanggung Jawab Domain</th>
+        <th style="width: 12%;">Keamanan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Service Katalog Produk</strong><br><code>:8001</code></td>
+        <td><code>db_katalog</code></td>
+        <td>Tabel <code>produk</code>: <code>id</code>, <code>nama_produk</code>, <code>deskripsi</code>,
+          <code>harga</code>, <code>stok</code>, <code>created_at</code>
+        </td>
+        <td>Mengelola master data produk aksesoris komputer, informasi harga satuan, dan ketersediaan stok.</td>
+        <td>Publik (Tanpa JWT)</td>
+      </tr>
+      <tr>
+        <td><strong>Service Pesanan</strong><br><code>:8002</code></td>
+        <td><code>db_pesanan</code></td>
+        <td>Tabel <code>pesanan</code>: <code>id</code>, <code>user_id</code>, <code>produk_id</code>,
+          <code>jumlah</code>, <code>total_harga</code>, <code>status_pesanan</code>, <code>created_at</code>
+        </td>
+        <td>Mengelola pembuatan, pelacakan, pembaruan status, dan pembatalan pesanan; memvalidasi produk ke Katalog via
+          REST.</td>
+        <td>Wajib JWT</td>
+      </tr>
+      <tr>
+        <td><strong>Service Pembayaran</strong><br><code>:8003</code></td>
+        <td><code>db_pembayaran</code></td>
+        <td>Tabel <code>pembayaran</code>: <code>id</code>, <code>pesanan_id</code>, <code>user_id</code>,
+          <code>metode_bayar</code>, <code>jumlah_bayar</code>, <code>status_pembayaran</code>, <code>created_at</code>
+        </td>
+        <td>Mencatat transaksi pembayaran dan status pelunasan; memverifikasi nominal tagihan ke Service Pesanan via
+          REST.</td>
+        <td>Wajib JWT</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Penegasan Batas Entitas:</strong> Entitas <code>produk</code> hanya dikuasai oleh <code>db_katalog</code>,
+    entitas <code>pesanan</code> hanya dikuasai oleh <code>db_pesanan</code>, dan entitas <code>pembayaran</code> hanya
+    dikuasai oleh <code>db_pembayaran</code>. Kolom <code>produk_id</code> pada tabel <code>pesanan</code> serta
+    <code>pesanan_id</code> pada tabel <code>pembayaran</code> hanyalah <strong>referensi logis (ID)</strong> yang
+    diverifikasi melalui HTTP REST API, bukan relasi tabel fisik lintas database.
+  </div>
+
+  <!-- ==================== BUTIR SOAL 2 ==================== -->
+  <h2>2. Kontrak 5 Endpoint Service Katalog Produk (OpenAPI 3.0)</h2>
+  <p>
+    Kontrak REST API untuk seluruh 15 endpoint (5 endpoint per service) didokumentasikan sesuai standar <strong>OpenAPI
+      3.0.3</strong> pada berkas <code>docs/openapi.yaml</code>. Khusus pada <strong>Service Katalog Produk</strong>
+    (<code>service-katalog/index.php</code>), berikut rincian 5 endpoint beserta HTTP method, status code sukses, dan
+    status code gagalnya:
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width: 6%;">No</th>
+        <th style="width: 17%;">Endpoint</th>
+        <th style="width: 10%;">Method</th>
+        <th style="width: 27%;">Deskripsi Fungsi</th>
+        <th style="width: 16%;">Status Sukses</th>
+        <th style="width: 24%;">Status Gagal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>/produk</code></td>
+        <td><code>GET</code></td>
+        <td>Mengambil seluruh daftar aksesoris komputer dari <code>db_katalog</code></td>
+        <td><span class="badge code-2xx">200 OK</span></td>
+        <td><span class="badge code-401">500</span> Koneksi database gagal</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>/produk</code></td>
+        <td><code>POST</code></td>
+        <td>Menambahkan produk baru dengan payload JSON (<code>nama_produk</code>, <code>harga</code>,
+          <code>stok</code>)
+        </td>
+        <td><span class="badge code-2xx">201 Created</span></td>
+        <td><span class="badge code-4xx">400 Bad Request</span> Field wajib kosong/tidak valid</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>/produk/{id}</code></td>
+        <td><code>GET</code></td>
+        <td>Mengambil detail satu produk berdasarkan ID numerik</td>
+        <td><span class="badge code-2xx">200 OK</span></td>
+        <td><span class="badge code-4xx">404 Not Found</span> ID tidak ada / non-numerik</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>/produk/{id}</code></td>
+        <td><code>PUT</code></td>
+        <td>Memperbarui data produk berdasarkan ID</td>
+        <td><span class="badge code-2xx">200 OK</span></td>
+        <td><span class="badge code-4xx">400 Bad Request</span> Input tidak valid;<br><span class="badge code-4xx">404
+            Not Found</span> Produk tidak ditemukan</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>/produk/{id}</code></td>
+        <td><code>DELETE</code></td>
+        <td>Menghapus data produk berdasarkan ID</td>
+        <td><span class="badge code-2xx">200 OK</span></td>
+        <td><span class="badge code-4xx">404 Not Found</span> Produk tidak ditemukan</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>5 Endpoint Service Pesanan (Wajib JWT)</h4>
+      <ul style="margin-bottom:0;">
+        <li><code>GET /pesanan</code> &rarr; <code>200</code> / <code>401</code></li>
+        <li><code>POST /pesanan</code> &rarr; <code>201</code> / <code>400</code> / <code>401</code> / <code>404</code>
+        </li>
+        <li><code>GET /pesanan/{id}</code> &rarr; <code>200</code> / <code>401</code> / <code>404</code></li>
+        <li><code>PUT /pesanan/{id}/status</code> &rarr; <code>200</code> / <code>400</code> / <code>401</code> /
+          <code>404</code>
+        </li>
+        <li><code>DELETE /pesanan/{id}</code> &rarr; <code>200</code> / <code>401</code> / <code>404</code></li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>5 Endpoint Service Pembayaran (Wajib JWT)</h4>
+      <ul style="margin-bottom:0;">
+        <li><code>GET /pembayaran</code> &rarr; <code>200</code> / <code>401</code></li>
+        <li><code>POST /pembayaran</code> &rarr; <code>201</code> / <code>400</code> / <code>401</code> /
+          <code>404</code>
+        </li>
+        <li><code>GET /pembayaran/{id}</code> &rarr; <code>200</code> / <code>401</code> / <code>404</code></li>
+        <li><code>PUT /pembayaran/{id}/status</code> &rarr; <code>200</code> / <code>400</code> / <code>401</code> /
+          <code>404</code>
+        </li>
+        <li><code>DELETE /pembayaran/{id}</code> &rarr; <code>200</code> / <code>401</code> / <code>404</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== BUTIR SOAL 3 ==================== -->
+  <h2 class="section-break">3. Alur Request Melalui API Gateway &amp; Uji 8 Skenario Integrasi</h2>
+  <p>
+    Seluruh permintaan klien wajib melalui <strong>API Gateway</strong> (<code>http://localhost:8000</code> pada
+    <code>api-gateway/index.php</code>) sebagai satu-satunya pintu masuk (<em>single entry point</em>). Gateway
+    membangkitkan <code>X-Trace-Id</code> dan <code>X-Span-Id</code>, meneruskan header <code>Authorization</code>, lalu
+    merutekan request sesuai awalan path:
+  </p>
+  <ol>
+    <li><strong>Alur Request ke Service Pesanan (<code>POST /pesanan</code>):</strong> Klien mengirim
+      <code>POST http://localhost:8000/pesanan</code> dengan JWT valid dan body
+      <code>{"produk_id": ..., "jumlah": ...}</code>. Gateway meneruskan ke <code>http://127.0.0.1:8002/pesanan</code>.
+      Setelah JWT lolos verifikasi, <code>service-pesanan</code> melakukan panggilan internal
+      <code>GET http://127.0.0.1:8001/produk/{id}</code> ke <code>service-katalog</code> untuk memeriksa keberadaan
+      produk, harga, dan kecukupan stok, lalu menghitung <code>total_harga</code> dan menyimpan pesanan
+      (<code>201 Created</code>).
+    </li>
+    <li><strong>Alur Request ke Service Pembayaran (<code>POST /pembayaran</code>):</strong> Klien mengirim
+      <code>POST http://localhost:8000/pembayaran</code> dengan JWT valid dan body
+      <code>{"pesanan_id": ..., "metode_bayar": "QRIS"}</code>. Gateway merutekan ke
+      <code>http://127.0.0.1:8003/pembayaran</code>. Setelah JWT valid, <code>service-pembayaran</code> memanggil
+      <code>GET http://127.0.0.1:8002/pesanan/{id}</code> dengan meneruskan header <code>Authorization</code> dan
+      <code>X-Trace-Id</code> untuk mengambil total tagihan dari <code>service-pesanan</code>, lalu menyimpan transaksi
+      berstatus <code>PENDING</code> (<code>201 Created</code>).
+    </li>
+  </ol>
+
+  <h3>Hasil Eksekusi 8 Skenario Integration Test</h3>
+  <p>Pengujian dijalankan melalui script otomatis <code>tests/run_8_scenarios.php</code> terhadap API Gateway
+    (<code>:8000</code>) dan seluruh 8 skenario lulus:</p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width: 5%;">No</th>
+        <th style="width: 39%;">Skenario Integration Test</th>
+        <th style="width: 24%;">Service Terlibat</th>
+        <th style="width: 12%;">Ekspektasi</th>
+        <th style="width: 10%;">Aktual</th>
+        <th style="width: 10%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>GET /produk</code> melalui gateway</td>
+        <td>Gateway &rarr; Katalog Produk</td>
+        <td><code>200 OK</code></td>
+        <td><code>200</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>POST /produk</code> dengan data valid</td>
+        <td>Gateway &rarr; Katalog Produk</td>
+        <td><code>201 Created</code></td>
+        <td><code>201</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>GET /produk/{id}</code> dengan ID tidak ada</td>
+        <td>Gateway &rarr; Katalog Produk</td>
+        <td><code>404 Not Found</code></td>
+        <td><code>404</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>POST /pesanan</code> dengan token JWT valid</td>
+        <td>Gateway &rarr; Pesanan &rarr; Katalog</td>
+        <td><code>201 Created</code></td>
+        <td><code>201</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>GET /pesanan/{id}</code> dengan ID tidak ada</td>
+        <td>Gateway &rarr; Pesanan</td>
+        <td><code>404 Not Found</code></td>
+        <td><code>404</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>POST /pembayaran</code> dengan token JWT valid</td>
+        <td>Gateway &rarr; Pembayaran &rarr; Pesanan</td>
+        <td><code>201 Created</code></td>
+        <td><code>201</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><code>PUT /pembayaran/{id}/status</code> dengan JWT kedaluwarsa</td>
+        <td>Gateway &rarr; Pembayaran</td>
+        <td><code>401 Unauthorized</code></td>
+        <td><code>401</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><code>GET /pesanan/{id}</code> tanpa token JWT</td>
+        <td>Gateway &rarr; Pesanan</td>
+        <td><code>401 Unauthorized</code></td>
+        <td><code>401</code></td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== BUTIR SOAL 4 ==================== -->
+  <h2>4. Verifikasi Signature JWT dan Penolakan Token Kedaluwarsa pada Service Pembayaran</h2>
+  <p>
+    Keamanan pada <strong>Service Pembayaran</strong> (<code>service-pembayaran/index.php</code>) dan <strong>Service
+      Pesanan</strong> (<code>service-pesanan/index.php</code>) diterapkan melalui middleware
+    <code>requireJwtAuth()</code> pada berkas <code>shared/jwt.php</code> sebelum request diproses lebih lanjut:
+  </p>
+  <ol>
+    <li><strong>Ekstraksi Bearer Token (<code>getBearerToken()</code>):</strong> Sistem membaca header HTTP
+      <code>Authorization: Bearer &lt;token&gt;</code>. Jika token tidak ditemukan, server langsung mencatat status
+      <code>401</code> ke observability dan mengembalikan respons <code>401 Unauthorized</code>.
+    </li>
+    <li><strong>Validasi Struktur 3 Segmen (<code>verifyJwt()</code>):</strong> Token dipecah menggunakan pemisah titik
+      (<code>.</code>) menjadi tiga bagian Base64URL: <code>$headerEncoded.$payloadEncoded.$signatureEncoded</code>.
+      Format yang tidak terdiri dari 3 bagian langsung ditolak.</li>
+    <li><strong>Verifikasi Tanda Tangan (Signature HMAC-SHA256):</strong> Service menghitung ulang tanda tangan
+      kriptografis dari string <code>"$headerEncoded.$payloadEncoded"</code> memakai kunci rahasia
+      <code>JWT_SECRET</code> dengan fungsi <code>hash_hmac('sha256', ..., JWT_SECRET, true)</code>, lalu
+      membandingkannya secara <em>constant-time</em> menggunakan
+      <code>hash_equals($expectedSignature, $signatureEncoded)</code> untuk mencegah pemalsuan token maupun <em>timing
+        attack</em>.
+    </li>
+    <li><strong>Pemeriksaan Klaim Kedaluwarsa (<code>exp</code>):</strong> Payload di-decode dari Base64URL menjadi
+      array JSON, lalu divalidasi dengan kondisi <code>(!isset($payload['exp']) || time() &gt;= $payload['exp'])</code>.
+      Pada Skenario 7 (token dari <code>/auth/token?expired=1</code> dengan <code>ttl = -60</code> detik), meskipun
+      signature-nya sah, nilai <code>time()</code> sudah melampaui klaim <code>exp</code> sehingga service menolak
+      request dengan status <code>401 Unauthorized</code> (<em>"Token JWT sudah kedaluwarsa (expired)"</em>).</li>
+  </ol>
+
+  <pre>// Potongan logika verifikasi signature &amp; klaim exp di shared/jwt.php
+$expectedSignature = base64UrlEncode(hash_hmac('sha256', "$headerEncoded.$payloadEncoded", JWT_SECRET, true));
+if (!hash_equals($expectedSignature, $signatureEncoded)) {
+    return ['valid' =&gt; false, 'error' =&gt; 'Tanda tangan (signature) JWT tidak valid'];
+}
+$payload = json_decode(base64UrlDecode($payloadEncoded), true);
+if (!isset($payload['exp']) || time() &gt;= $payload['exp']) {
+    return ['valid' =&gt; false, 'error' =&gt; 'Token JWT sudah kedaluwarsa (expired)'];
+}</pre>
+
+  <!-- ==================== BUTIR SOAL 5 ==================== -->
+  <h2 class="section-break">5. Implementasi 5 Metrik Observability dan Trace Antar Service pada Dasbor</h2>
+  <p>
+    Komponen observability diimplementasikan pada <code>shared/observability.php</code> yang mencatat setiap span
+    request dari <code>api-gateway</code> dan ketiga microservice ke penyimpanan telemetri terpisah
+    (<code>shared/observability.sqlite</code>), serta divisualisasikan secara real-time melalui halaman dasbor
+    <code>http://localhost:8000/dashboard</code> (<code>api-gateway/dashboard.php</code>) dan endpoint JSON
+    <code>/metrics</code>.
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width: 6%;">No</th>
+        <th style="width: 28%;">Metrik Observability</th>
+        <th style="width: 44%;">Fungsi &amp; Cara Pengukuran</th>
+        <th style="width: 22%;">Nilai Teramati di Dasbor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Total Requests (Throughput)</strong></td>
+        <td>Menghitung total permintaan klien yang masuk melalui pintu masuk API Gateway</td>
+        <td><code>23</code> requests</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Error Rate (%)</strong></td>
+        <td>Persentase request berstatus HTTP <code>4xx</code>/<code>5xx</code> dibanding total request (termasuk
+          skenario uji negatif 401 &amp; 404)</td>
+        <td><code>39.13%</code></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Latency (Avg &amp; P95)</strong></td>
+        <td>Rata-rata dan persentil ke-95 durasi pemrosesan request dari gateway hingga respons kembali</td>
+        <td>Avg: <code>22.52 ms</code><br>P95: <code>59.23 ms</code></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Distribusi HTTP Status Code</strong></td>
+        <td>Pengelompokan jumlah respons berdasarkan status code untuk memantau rasio sukses vs gagal</td>
+        <td><code>200</code> (8x), <code>201</code> (6x), <code>404</code> (5x), <code>401</code> (4x)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Auth Reject (401) &amp; Inter-Service Calls</strong></td>
+        <td>Memantau jumlah penolakan JWT (<code>401</code>) dan jumlah panggilan internal antar microservice</td>
+        <td><code>4</code> auth reject / <code>4</code> inter-service calls</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="evidence/dashboard-metrik.png" alt="Dasbor 5 Metrik Observability dan Performa per Microservice">
+    <div class="caption">Gambar 1. Tampilan Dasbor Observability (<code>http://localhost:8000/dashboard</code>) yang
+      menampilkan status kesehatan 4 server (UP), 5 metrik utama, distribusi HTTP status code, performa per
+      microservice, serta awal trace waterfall <code>POST /pembayaran</code> (Trace ID: <code>32b3e3f27058e795</code>).
+    </div>
+  </div>
+
+  <h3>Analisis Trace Perjalanan Request Antar Service</h3>
+  <p>
+    Setiap request yang melewati API Gateway membawa <code>X-Trace-Id</code> dan <code>X-Parent-Span-Id</code> yang
+    diteruskan secara berantai hingga ke service hilir (<em>downstream</em>). Pada riwayat trace dasbor terlihat jelas
+    perjalanan request lintas service:
+  </p>
+  <ul>
+    <li><strong>Trace Multi-Service <code>POST /pembayaran</code> (Trace ID: <code>32b3e3f27058e795</code>):</strong>
+      Berstatus <code>201 Created</code> dengan total durasi <code>59.23 ms</code> dan terdiri atas <strong>3 span
+        berantai</strong>: <code>api-gateway</code> &rarr; <code>service-pembayaran</code> &rarr;
+      <code>service-pesanan</code>.
+    </li>
+    <li><strong>Trace Multi-Service <code>POST /pesanan</code> (Trace ID: <code>97b75aa667b5765a</code>):</strong>
+      Berstatus <code>201 Created</code> dengan total durasi <code>164.25 ms</code> dan terdiri atas <strong>3 span
+        berantai</strong>: <code>api-gateway</code> &rarr; <code>service-pesanan</code> &rarr;
+      <code>service-katalog</code>.
+    </li>
+    <li><strong>Trace Error <code>GET /pesanan/999999</code> (Trace ID: <code>90964fa0232e51e5</code>):</strong>
+      Berstatus <code>404 Not Found</code> dengan total durasi <code>23.36 ms</code> (<code>api-gateway</code> 23.36 ms
+      &rarr; <code>service-pesanan</code> 1.98 ms) serta penolakan JWT <code>401 Unauthorized</code> pada
+      <code>PUT /pembayaran/3/status</code> (Trace ID: <code>afb8140da6695330</code>, <code>15.24 ms</code>) dan
+      <code>GET /pesanan/3</code> (Trace ID: <code>b084f5156920514f</code>, <code>19.78 ms</code>).
+    </li>
+  </ul>
+
+  <div class="figure">
+    <img src="evidence/dashboard-trace.png" alt="Distributed Trace Waterfall dan Riwayat Trace Terbaru">
+    <div class="caption">Gambar 2. Tampilan Distributed Trace Waterfall (Trace ID: <code>90964fa0232e51e5</code>) dan
+      tabel Riwayat Trace Terbaru pada dasbor yang merekam seluruh eksekusi skenario integration test termasuk 3-span
+      trace antar service pada <code>POST /pembayaran</code> dan <code>POST /pesanan</code>.</div>
+  </div>
+
+</body>
+
+</html>
